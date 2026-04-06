@@ -1,0 +1,13 @@
+{
+  "mcp": {
+    "feishu": {
+      "type": "local",
+      "command": ["npx", "-y", "@larksuiteoapi/lark-mcp"],
+      "environment": {
+        "FEISHU_APP_ID": "{env:FEISHU_APP_ID}",
+        "FEISHU_APP_SECRET": "{env:FEISHU_APP_SECRET}"
+      },
+      "enabled": true
+    }
+  }
+}

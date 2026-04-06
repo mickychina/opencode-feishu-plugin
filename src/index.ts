@@ -98,6 +98,13 @@ export const FeishuPlugin = async ({ client, $ }) => {
   const appId = process.env.FEISHU_APP_ID || '';
   const appSecret = process.env.FEISHU_APP_SECRET || '';
 
+  // 清除代理，避免代理干扰飞书 API
+  process.env.NO_PROXY = 'localhost,127.0.0.1,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,open.feishu.cn';
+  delete process.env.http_proxy;
+  delete process.env.https_proxy;
+  delete process.env.HTTP_PROXY;
+  delete process.env.HTTPS_PROXY;
+
   console.log('📱 飞书插件已加载');
 
   if (!appId || !appSecret) {
